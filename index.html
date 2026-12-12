@@ -458,22 +458,21 @@ async function render(){
     }
     $('#bkh').textContent='🧺 포도 바구니 · '+basketY+'년 '+done+'/12송이';
     if(bkOpen){
-      const slots=[[48,122],[100,122],[152,122],[204,122],[256,122],[74,86],[126,86],[178,86],[230,86],[100,50],[152,50],[204,50]];
+      const slots=[[70,186],[110,186],[150,186],[190,186],[230,186],[90,148],[130,148],[170,148],[210,148],[110,110],[150,110],[190,110]];
       const mini=(g,x,cx,cy,hh)=>{
         const sv=cluster(g,g,x),mm=sv.match(/viewBox="0 0 (\d+) (\d+)"/),W=+mm[1],H=+mm[2],w=Math.min(54,hh*W/H),h=w*H/W;
         return sv.replace(/^<svg [^>]*>/,'<svg x="'+(cx-w/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'" viewBox="0 0 '+W+' '+H+'">');
       };
-      let k=0,gs='';
-      st.forEach(q=>{if(q.ok&&k<slots.length){gs+=mini(q.g,q.x,slots[k][0],slots[k][1],46);k++}});
-      if(!k)gs='<text x="150" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#f3dcb5">첫 송이를 기다려요</text>';
-      const defs='<defs><pattern id="wick" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#d6a45a"/><path d="M0 5h14" stroke="#b07a35" stroke-width="2"/><path d="M3 0v5M10 5v5" stroke="#b07a35" stroke-width="2"/><path d="M0 .5h14" stroke="#e8c58a"/></pattern><pattern id="ging" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="16" fill="#e0457b" opacity=".35"/><rect width="16" height="8" fill="#e0457b" opacity=".35"/></pattern></defs>';
-      const handle='<path d="M46 150C34 -30 266 -30 254 150" fill="none" stroke="#9a6a2f" stroke-width="10" stroke-linecap="round"/><path d="M46 150C34 -30 266 -30 254 150" fill="none" stroke="#c9924a" stroke-width="4" stroke-linecap="round"/>';
-      const inner='<ellipse cx="150" cy="150" rx="124" ry="14" fill="#6b4520"/>';
-      const body='<path d="M24 152H276L252 232Q249 246 234 246H66Q51 246 48 232Z" fill="url(#wick)" stroke="#8a5f2d" stroke-width="3" stroke-linejoin="round"/>';
-      const rim='<rect x="16" y="144" width="268" height="16" rx="8" fill="#b9803d" stroke="#8a5f2d" stroke-width="3"/><path d="M26 149h248" stroke="#e0b070" stroke-width="2" stroke-linecap="round"/>';
-      const cloth='<path d="M176 152H272L278 194Q260 208 244 192Q228 208 212 192Q196 206 182 188Z" fill="url(#ging)" stroke="#e0457b" stroke-opacity=".5" stroke-width="1.5"/>';
+      const placed=[];
+      st.forEach(q=>{if(q.ok&&placed.length<slots.length){const sl=slots[placed.length];placed.push(mini(q.g,q.x,sl[0],sl[1],42))}});
+      const gs=placed.length?placed.slice().reverse().join(''):'<text x="150" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#f3dcb5">첫 송이를 기다려요</text>';
+      const defs='<defs><pattern id="wick" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#d6a45a"/><path d="M0 5h14" stroke="#b07a35" stroke-width="2"/><path d="M3 0v5M10 5v5" stroke="#b07a35" stroke-width="2"/><path d="M0 .5h14" stroke="#e8c58a"/></pattern><pattern id="wickd" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#a8763a"/><path d="M0 5h14" stroke="#7a4f22" stroke-width="2"/><path d="M3 0v5M10 5v5" stroke="#7a4f22" stroke-width="2"/></pattern><pattern id="ging" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="16" fill="#e0457b" opacity=".35"/><rect width="16" height="8" fill="#e0457b" opacity=".35"/></pattern></defs>';
+      const handle='<path d="M30 60C22 -12 278 -12 270 60" fill="none" stroke="#9a6a2f" stroke-width="10" stroke-linecap="round"/><path d="M30 60C22 -12 278 -12 270 60" fill="none" stroke="#c9924a" stroke-width="4" stroke-linecap="round"/>';
+      const back='<path d="M34 66H266L250 214H50Z" fill="url(#wickd)"/><path d="M50 196H250L262 224H38Z" fill="url(#wick)" opacity=".9"/><path d="M34 66H266" stroke="#5e3b17" stroke-width="3" opacity=".5"/>';
+      const cloth='<path d="M206 62H284L288 108Q270 122 254 106Q238 122 222 104Q210 112 204 98Z" fill="url(#ging)" stroke="#e0457b" stroke-opacity=".5" stroke-width="1.5"/>';
+      const front='<path d="M16 60L34 66L50 214L36 226Z" fill="url(#wick)" stroke="#8a5f2d" stroke-width="3" stroke-linejoin="round"/><path d="M284 60L266 66L250 214L264 226Z" fill="url(#wick)" stroke="#8a5f2d" stroke-width="3" stroke-linejoin="round"/><path d="M36 224H264L258 240Q256 246 248 246H52Q44 246 42 240Z" fill="url(#wick)" stroke="#8a5f2d" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="52" width="276" height="14" rx="7" fill="#b9803d" stroke="#8a5f2d" stroke-width="3"/><path d="M24 57h252" stroke="#e0b070" stroke-width="2" stroke-linecap="round"/>';
       const box=el('div','bksvg');
-      box.innerHTML='<svg viewBox="0 0 300 252" role="img" aria-label="포도 바구니">'+defs+handle+inner+gs+body+rim+cloth+'</svg>';
+      box.innerHTML='<svg viewBox="0 0 300 252" role="img" aria-label="포도 바구니">'+defs+handle+back+cloth+gs+front+'</svg>';
       bk.appendChild(box);
       const pills=el('div','bkpills');
       st.forEach(q=>pills.appendChild(el('span','bkp'+(q.ok?' ok':''),q.mo+'월'+(q.ok?' ✔':(q.p?' '+q.p+'/'+q.g:'')))));
